@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>sse基础</title>
+</head>
+<body>
+
+<h3>sse基础：接收后端固定消息</h3>
+<div id="result"></div>
+
+<script>
+    /**
+     * EventSource自动重连机制详解
+     * - EventSource 是浏览器内置的 SSE（Server-Sent Events）客户端 API，它的设计目标是保持与服务器的持久连接。
+     *              当连接断开时，浏览器会自动尝试重新连接，不需要你手动编写重连代码，除非用close方法关闭连接。
+     */
+
+    // 创建一个EventSource对象
+    const eventSource = new EventSource("http://127.0.0.1:8000/simple_stream")
+    // 监听结果
+    eventSource.onmessage = function (event) {
+        if (event.data === "[END]") {
+            eventSource.close()
+            return
+        }
+        document.getElementById("result").innerHTML += "<p>" + event.data + "</p>"
+    }
+</script>
+
+</body>
+</html>

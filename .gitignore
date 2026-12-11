@@ -1,0 +1,85 @@
+# Python 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Python 编译文件
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 环境变量文件（保护敏感信息）
+.env
+.env.local
+.env.*.local
+
+# IDE 配置（PyCharm/IntelliJ IDEA）
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 测试和覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# 类型检查
+.mypy_cache/
+.pytype/
+
+# uv 包管理器
+.uv/
+uv.lock
+
+# 模型与 HuggingFace/ModelScope 缓存
+.cache/
+
+# 项目特定忽略
+# 如果敏诺数据库配置包含敏感信息，可以选择性忽略
+# minio_config.py
+# mongo_history_utils.py
+
+# 开发时需要的一些资料
+other/

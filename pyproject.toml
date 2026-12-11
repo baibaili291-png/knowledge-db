@@ -1,0 +1,41 @@
+[project]
+name = "knowledge-db"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "python-docx>=1.1,<2",
+    "pymupdf>=1.26,<2",
+    # 图布局与可视化库，支持图的绘制、路径计算等
+    "grandalf>=0.8",
+    "langchain>=1.2.13",
+    "langchain-openai>=1.1.11",
+    # LangChain的文本分割模块，用于切分长文本适配LLM上下文
+    "langchain-text-splitters>=1.1.1",
+    "langgraph>=1.1.3",
+    "loguru>=0.7.3",
+    "minio>=7.2.20",
+    # 科学计算核心库，提供高性能数组操作、线性代数等功能
+    "numpy>=2.4.3",
+    # MongoDB数据库的Python驱动，用于连接和操作MongoDB
+    "pymongo>=4.16.0",
+    "python-dotenv>=1.2.2",
+    # PyTorch深度学习框架，为向量模型（BGE-M3）提供运行环境，支撑模型的加载、推理、张量计算，是大部分深度学习模型的基础依赖
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+    "torchaudio>=2.6.0",
+    "flagembedding>=1.3.5",
+    "transformers>=4.45.0,<5.0.0",
+    "pymilvus[model]>=2.6.11",
+    "modelscope>=1.35.3",
+    # 高性能异步Web框架，用于快速构建API接口（支持自动生成文档）
+    "fastapi[standard]>=0.135.1",
+    # 异步Web服务器，用于处理HTTP请求，类似于Tomcat
+    "uvicorn[standard]>=0.42.0",
+    # 解析HTTP请求中的multipart/form-data格式数据，主要用于文件上传和表单提交
+    "python-multipart>=0.0.22",
+    # OpenAI官方提供的Agent开发框架，在此项目中用来通过MCP调用网络搜索工具
+    "openai-agents>=0.14.1",
+    # 提供对阿里云百炼平台（DashScope）上各类大模型服务的访问接口
+    "dashscope>=1.25.17",
+]

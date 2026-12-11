@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>sse事件属性</title>
+    <style>
+        .progress {
+            color: #9d00ff;
+        }
+
+        .complete {
+            color: #00cc66;
+        }
+
+        .error {
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+<h3>sse事件属性：提交异步任务，通过SSE监听服务器推送的不同事件</h3>
+<label for="queryInput">请输入你的问题：</label>
+<input type="text" id="queryInput" placeholder="请输入你的问题" value="好吃吗？">
+<button onclick="submitQuery()">提交问题</button>
+<div id="result"></div>
+
+<script>
+    async function submitQuery() {
+        const query = document.getElementById("queryInput").value
+        const resultDom = document.getElementById("result")
+        const sessionId = "query_" + Date.now()
+
+        // 发送一个查询的POST请求
+        let response = await fetch("http://127.0.0.1:8000/submit_query", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(
+                {
+                    session_id: sessionId,
+                    query: query
+                }
+            )
+        })
+        if (response.ok) {
+            let result = await response.json()
+            resultDom.innerHTML += `<p style='color:skyblue;'>${result.message}</p>`
+        }
+
+        // 建立一个SSE连接来接收服务器推送的请求
+        const eventSource = new EventSource(`http://127.0.0.1:8000/stream/${sessionId}`);
+        // 监听不同的事件
+        eventSource.addEventListener("progress", event => {
+            resultDom.innerHTML += `<p class="progress">${event.data}</p>`
+        })
+        eventSource.addEventListener("complete", event => {
+            resultDom.innerHTML += `<p class='complete'>${event.data}</p>`
+            // 完成后关闭连接
+            eventSource.close()
+        })
+        eventSource.addEventListener("error", event => {
+            resultDom.innerHTML += `<p class="error">${event.data}</p>`
+            // 发生错误后关闭连接
+            eventSource.close()
+        })
+    }
+</script>
+
+</body>
+</html>

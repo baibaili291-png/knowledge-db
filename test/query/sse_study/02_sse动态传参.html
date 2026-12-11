@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>sse动态传参</title>
+</head>
+<body>
+
+<h3>sse动态传参：输入一个会话id，接收当前会话的专属消息</h3>
+<div>
+    <label for="sessionIdInput">会话ID：</label>
+    <input type="text" id="sessionIdInput" placeholder="请输入会话id" value="ghr">
+    <button onclick="connectSSE()">连接SSE</button>
+</div>
+<div id="result"></div>
+
+<script>
+    function connectSSE() {
+        const session_id = document.getElementById("sessionIdInput").value
+        // ``：反引号，支持变量插值
+        const eventSource = new EventSource(`http://127.0.0.1:8000/simple_stream/${session_id}`)
+
+        eventSource.onmessage = function (event) {
+            if (event.data === "[END]") {
+                eventSource.close()
+                return
+            }
+            document.getElementById("result").innerHTML += "<p>" + event.data + "</p>"
+        }
+    }
+</script>
+
+</body>
+</html>

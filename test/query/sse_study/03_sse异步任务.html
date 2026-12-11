@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>sse异步任务</title>
+</head>
+<body>
+
+<h3>sse异步任务：提交异步任务，通过SSE接收服务器推送的请求</h3>
+<label for="sessionIdInput">会话id：</label>
+<input type="text" id="sessionIdInput" placeholder="请输入会话id" value="task_001">
+<button onclick="submitTask()">提交任务</button>
+<div id="result"></div>
+
+<script>
+    async function submitTask() {
+        const sessionId = document.getElementById('sessionIdInput').value
+        const resultDom = document.getElementById("result")
+
+        // promise响应式：发起一个启动任务的请求
+        let response = await fetch(`http://127.0.0.1:8000/submit/${sessionId}`)
+        if (response.ok) {
+            let result = await response.json()
+            resultDom.innerHTML += `<p style='color:green;'>${result.message}</p>`
+        }
+
+        // sse响应式：当后端推送数据时，前端接收数据
+        const eventSource = new EventSource(`http://127.0.0.1:8000/stream/${sessionId}`)
+        eventSource.onmessage = function (event) {
+            resultDom.innerHTML += `<p style='color:skyblue;'>${event.data}</p>`
+        }
+    }
+</script>
+
+</body>
+</html>
